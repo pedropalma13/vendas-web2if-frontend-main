@@ -1,0 +1,75 @@
+@import 'primeicons/primeicons.css';
+
+html {
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--p-surface-50);
+  color: var(--p-text-color);
+}
+
+/* Utilitários usados nas telas */
+.cabecalho-pagina {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cabecalho-pagina h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.cabecalho-pagina p {
+  margin: 0.25rem 0 0;
+  color: var(--p-text-muted-color);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo small.erro {
+  color: var(--p-red-500);
+}
+
+.campo small.dica {
+  color: var(--p-text-muted-color);
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.texto-direita {
+  text-align: right;
+}
+
+.texto-suave {
+  color: var(--p-text-muted-color);
+}

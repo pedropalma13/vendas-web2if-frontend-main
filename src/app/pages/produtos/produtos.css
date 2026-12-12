@@ -1,0 +1,49 @@
+.barra-tabela {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.nome-produto {
+  font-weight: 600;
+}
+
+.coluna-acoes {
+  width: 7rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.vazio {
+  padding: 2rem;
+  text-align: center;
+  color: var(--p-text-muted-color);
+}
+
+.categoria-linha {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.campo-switch {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.campo-switch label {
+  font-weight: 400;
+}
+
+.categorias-existentes {
+  margin-top: 0.5rem;
+}
+
+.lista-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}

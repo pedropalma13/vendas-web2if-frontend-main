@@ -1,0 +1,14 @@
+<p-toast position="top-right" />
+<p-confirmdialog />
+
+<header class="topo">
+  <p-menubar [model]="menu">
+    <ng-template #start>
+      <span class="marca"><i class="pi pi-shop"></i> Vendas Web</span>
+    </ng-template>
+  </p-menubar>
+</header>
+
+<main class="conteudo">
+  <router-outlet />
+</main>

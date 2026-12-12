@@ -1,0 +1,110 @@
+:host ::ng-deep .bloco {
+  margin-bottom: 1.5rem;
+}
+
+.adicionar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.campo-produto {
+  flex: 1 1 20rem;
+}
+
+.campo-quantidade {
+  flex: 0 0 9rem;
+}
+
+.campo-quantidade ::ng-deep input {
+  width: 100%;
+}
+
+.campo-botao {
+  flex: 0 0 auto;
+}
+
+.opcao-produto {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+:host ::ng-deep .carrinho {
+  margin-top: 1rem;
+}
+
+.nome-produto {
+  font-weight: 600;
+}
+
+.coluna-qtd {
+  width: 11rem;
+  text-align: center;
+}
+
+.erro-qtd {
+  display: block;
+  color: var(--p-red-500);
+}
+
+.coluna-remover {
+  width: 4rem;
+  text-align: center;
+}
+
+.subtotal {
+  font-weight: 600;
+}
+
+.vazio {
+  padding: 2rem;
+  text-align: center;
+  color: var(--p-text-muted-color);
+}
+
+.vazio .pi {
+  margin-right: 0.5rem;
+}
+
+.rodape-venda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--p-surface-200);
+}
+
+.resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.total {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--p-primary-color);
+}
+
+.titulo-historico {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.info-venda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.info-venda .pi {
+  margin-right: 0.35rem;
+}

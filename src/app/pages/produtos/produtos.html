@@ -1,0 +1,303 @@
+<section class="cabecalho-pagina">
+  <div>
+    <h1>Produtos</h1>
+    <p>Cadastre produtos e categorias que serão usados nas vendas.</p>
+  </div>
+  <div class="acoes">
+    <p-button
+      label="Nova categoria"
+      icon="pi pi-tags"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="novaCategoria()"
+    />
+    <p-button label="Novo produto" icon="pi pi-plus" (onClick)="novoProduto()" />
+  </div>
+</section>
+
+<p-card>
+  <p-table
+    #tabela
+    [value]="produtos()"
+    [loading]="carregando()"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[10, 25, 50]"
+    [globalFilterFields]="['nome', 'categoria.nome']"
+    dataKey="id"
+    sortField="nome"
+    [sortOrder]="1"
+    [tableStyle]="{ 'min-width': '50rem' }"
+  >
+    <ng-template #caption>
+      <div class="barra-tabela">
+        <span class="texto-suave">{{ produtos().length }} produto(s)</span>
+        <div class="acoes">
+          <p-iconfield>
+            <p-inputicon styleClass="pi pi-search" />
+            <input
+              pInputText
+              type="text"
+              placeholder="Buscar por nome ou categoria"
+              (input)="filtrar(tabela, $event)"
+            />
+          </p-iconfield>
+          <p-button
+            icon="pi pi-refresh"
+            severity="secondary"
+            [text]="true"
+            pTooltip="Recarregar"
+            (onClick)="carregarProdutos()"
+          />
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template #header>
+      <tr>
+        <th pSortableColumn="nome">Nome <p-sortIcon field="nome" /></th>
+        <th pSortableColumn="categoria.nome">Categoria <p-sortIcon field="categoria.nome" /></th>
+        <th pSortableColumn="preco" class="texto-direita">Preço <p-sortIcon field="preco" /></th>
+        <th pSortableColumn="estoque" class="texto-direita">
+          Estoque <p-sortIcon field="estoque" />
+        </th>
+        <th pSortableColumn="ativo">Status <p-sortIcon field="ativo" /></th>
+        <th class="coluna-acoes">Ações</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-produto>
+      <tr>
+        <td>
+          <div class="nome-produto">{{ produto.nome }}</div>
+          @if (produto.descricao) {
+            <small class="texto-suave">{{ produto.descricao }}</small>
+          }
+        </td>
+        <td>{{ nomeCategoria(produto) }}</td>
+        <td class="texto-direita">{{ produto.preco | currency: 'BRL' }}</td>
+        <td class="texto-direita">{{ produto.estoque }}</td>
+        <td>
+          <p-tag
+            [value]="produto.ativo ? 'Ativo' : 'Inativo'"
+            [severity]="produto.ativo ? 'success' : 'danger'"
+          />
+        </td>
+        <td class="coluna-acoes">
+          <p-button
+            icon="pi pi-pencil"
+            [rounded]="true"
+            [text]="true"
+            pTooltip="Editar"
+            (onClick)="editarProduto(produto)"
+          />
+          <p-button
+            icon="pi pi-trash"
+            [rounded]="true"
+            [text]="true"
+            severity="danger"
+            pTooltip="Excluir"
+            (onClick)="confirmarExclusao(produto)"
+          />
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="6" class="vazio">
+          Nenhum produto cadastrado ainda. Clique em <b>Novo produto</b>.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</p-card>
+
+<!-- Modal: cadastro / edição de produto -->
+<p-dialog
+  [header]="editandoId() ? 'Editar produto' : 'Novo produto'"
+  [(visible)]="dialogProduto"
+  [modal]="true"
+  [style]="{ width: '36rem' }"
+  [breakpoints]="{ '640px': '95vw' }"
+  [draggable]="false"
+>
+  <form [formGroup]="formProduto" (ngSubmit)="salvarProduto()" id="form-produto">
+    <div class="campo">
+      <label for="nome">Nome *</label>
+      <input
+        pInputText
+        id="nome"
+        formControlName="nome"
+        maxlength="150"
+        [invalid]="invalido('produto', 'nome')"
+      />
+      @if (invalido('produto', 'nome')) {
+        <small class="erro">Informe um nome entre 2 e 150 caracteres.</small>
+      }
+    </div>
+
+    <div class="campo">
+      <label for="descricao">Descrição</label>
+      <textarea
+        pTextarea
+        id="descricao"
+        formControlName="descricao"
+        rows="3"
+        maxlength="500"
+      ></textarea>
+      <small class="dica">{{ formProduto.controls.descricao.value?.length ?? 0 }}/500</small>
+    </div>
+
+    <div class="linha">
+      <div class="campo">
+        <label for="preco">Preço *</label>
+        <p-inputnumber
+          inputId="preco"
+          formControlName="preco"
+          [invalid]="invalido('produto', 'preco')"
+          mode="currency"
+          currency="BRL"
+          locale="pt-BR"
+          [min]="0"
+          styleClass="w-full"
+          [inputStyleClass]="'w-full'"
+        />
+        @if (invalido('produto', 'preco')) {
+          <small class="erro">O preço deve ser maior que zero.</small>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="estoque">Estoque *</label>
+        <p-inputnumber
+          inputId="estoque"
+          formControlName="estoque"
+          [invalid]="invalido('produto', 'estoque')"
+          [min]="0"
+          [showButtons]="true"
+          styleClass="w-full"
+        />
+        @if (invalido('produto', 'estoque')) {
+          <small class="erro">O estoque não pode ser negativo.</small>
+        }
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="categoria">Categoria *</label>
+      <div class="categoria-linha">
+        <p-select
+          inputId="categoria"
+          formControlName="categoriaId"
+          [invalid]="invalido('produto', 'categoriaId')"
+          [options]="categorias()"
+          optionLabel="nome"
+          optionValue="id"
+          placeholder="Selecione uma categoria"
+          [filter]="true"
+          filterBy="nome"
+          appendTo="body"
+          class="w-full"
+        />
+        <p-button
+          icon="pi pi-plus"
+          severity="secondary"
+          [outlined]="true"
+          pTooltip="Cadastrar categoria"
+          (onClick)="novaCategoria()"
+        />
+      </div>
+      @if (invalido('produto', 'categoriaId')) {
+        <small class="erro">Selecione uma categoria.</small>
+      }
+      @if (categorias().length === 0) {
+        <small class="dica"
+          >Nenhuma categoria cadastrada. Use o botão + para criar a primeira.</small
+        >
+      }
+    </div>
+
+    <div class="campo campo-switch">
+      <p-toggleswitch inputId="ativo" formControlName="ativo" />
+      <label for="ativo">Produto ativo (disponível para venda)</label>
+    </div>
+  </form>
+
+  <ng-template #footer>
+    <p-button
+      label="Cancelar"
+      severity="secondary"
+      [text]="true"
+      (onClick)="dialogProduto.set(false)"
+    />
+    <p-button
+      label="Salvar"
+      icon="pi pi-check"
+      (onClick)="salvarProduto()"
+      [loading]="salvandoProduto()"
+    />
+  </ng-template>
+</p-dialog>
+
+<!-- Modal rápido: nova categoria -->
+<p-dialog
+  header="Nova categoria"
+  [(visible)]="dialogCategoria"
+  [modal]="true"
+  [style]="{ width: '28rem' }"
+  [breakpoints]="{ '640px': '95vw' }"
+  [draggable]="false"
+>
+  <form [formGroup]="formCategoria" (ngSubmit)="salvarCategoria()" id="form-categoria">
+    <div class="campo">
+      <label for="cat-nome">Nome *</label>
+      <input
+        pInputText
+        id="cat-nome"
+        formControlName="nome"
+        maxlength="100"
+        [invalid]="invalido('categoria', 'nome')"
+      />
+      @if (invalido('categoria', 'nome')) {
+        <small class="erro">Informe um nome entre 2 e 100 caracteres.</small>
+      }
+    </div>
+    <div class="campo">
+      <label for="cat-descricao">Descrição</label>
+      <textarea
+        pTextarea
+        id="cat-descricao"
+        formControlName="descricao"
+        rows="2"
+        maxlength="255"
+      ></textarea>
+    </div>
+  </form>
+
+  @if (categorias().length > 0) {
+    <div class="categorias-existentes">
+      <small class="texto-suave">Já cadastradas:</small>
+      <div class="lista-tags">
+        @for (categoria of categorias(); track categoria.id) {
+          <p-tag [value]="categoria.nome" severity="secondary" />
+        }
+      </div>
+    </div>
+  }
+
+  <ng-template #footer>
+    <p-button
+      label="Cancelar"
+      severity="secondary"
+      [text]="true"
+      (onClick)="dialogCategoria.set(false)"
+    />
+    <p-button
+      label="Salvar"
+      icon="pi pi-check"
+      (onClick)="salvarCategoria()"
+      [loading]="salvandoCategoria()"
+    />
+  </ng-template>
+</p-dialog>
